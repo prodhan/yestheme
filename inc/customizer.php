@@ -29,6 +29,7 @@ function yestheme_setting_defaults() {
 		'linkedin'                => 'https://www.linkedin.com/company/yes-financial-services',
 		'instagram'               => '',
 		'tiktok'                  => '',
+		'callback_form_id'        => 'b2c8cca',
 		// Header.
 		'cta_label'               => __( 'Request Call Back', 'yestheme' ),
 		'header_cta_show'         => true,
@@ -137,6 +138,7 @@ function yestheme_customize_register( $wp_customize ) {
 		'linkedin'                => array( __( 'LinkedIn URL', 'yestheme' ), 'yestheme_business', 'url', 'esc_url_raw' ),
 		'instagram'               => array( __( 'Instagram URL', 'yestheme' ), 'yestheme_business', 'url', 'esc_url_raw' ),
 		'tiktok'                  => array( __( 'TikTok URL', 'yestheme' ), 'yestheme_business', 'url', 'esc_url_raw' ),
+		'callback_form_id'        => array( __( 'Callback form ID (Contact Form 7 hash or numeric ID)', 'yestheme' ), 'yestheme_business', 'text', 'sanitize_text_field' ),
 		// Header.
 		'header_cta_show'         => array( __( 'Show callback button', 'yestheme' ), 'yestheme_header', 'checkbox', 'yestheme_sanitize_checkbox' ),
 		'cta_label'               => array( __( 'Callback button label', 'yestheme' ), 'yestheme_header', 'text', 'sanitize_text_field' ),

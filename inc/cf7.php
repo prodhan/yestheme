@@ -23,8 +23,9 @@ function yestheme_callback_form() {
 	if ( ! function_exists( 'wpcf7_contact_form' ) ) {
 		return '';
 	}
-	// CF7 5.8+ hashed shortcode id for the "Callback Form".
-	$form_id = apply_filters( 'yestheme/callback_form_id', 'b2c8cca' );
+	// Editable in Customizer → YES Theme Settings → Business Info;
+	// the filter remains available for code-level overrides.
+	$form_id = apply_filters( 'yestheme/callback_form_id', yestheme_info( 'callback_form_id' ) );
 	if ( ! $form_id ) {
 		return '';
 	}
