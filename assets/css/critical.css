@@ -43,8 +43,9 @@ a:hover{color:var(--c-primary-dark)}
 .icon{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .site-header{position:sticky;top:0;z-index:100;background:var(--c-primary-deep)}
 .site-header.header-static{position:static}
-.site-header .container{display:flex;align-items:center;gap:1.5rem;min-height:var(--header-h);transition:min-height .2s ease}
-.site-header.is-condensed .container{min-height:var(--header-h-condensed)}
+/* Condensing must never change the header's height (it would shift the
+   whole document on every scroll = CLS); only shadow + logo scale change. */
+.site-header .container{display:flex;align-items:center;gap:1.5rem;min-height:var(--header-h)}
 .site-header.is-condensed{box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .brand{display:flex;align-items:center;font-family:var(--font-heading);font-weight:600;font-size:1.375rem;color:#fff;text-decoration:none}
 .brand:hover{color:#fff}
@@ -84,6 +85,21 @@ img.custom-logo{height:44px;width:auto;max-width:220px;transition:height .2s eas
 .section-hero .is-style-outline .wp-block-button__link:hover{background:#fff;color:var(--c-hero)}
 .hero-trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;font-size:.875rem;margin:0;color:rgba(255,255,255,.8)}
 .hero-trust .stars{color:#f5a623;fill:#f5a623;stroke:none}
+/* Single post above-the-fold: these MUST be inline or the article renders
+   full-width first and reflows when main.css arrives (large CLS). */
+.container-post{max-width:760px;margin-inline:auto;padding-inline:var(--gutter)}
+.post-header{padding-block:clamp(2.5rem,6vw,4rem);text-align:center;background:var(--c-surface)}
+.post-header h1{margin:.75rem 0}
+.post-byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;font-size:.875rem}
+.author-avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;font-weight:600;font-family:var(--font-heading)}
+.post-meta{font-size:.8125rem;margin:0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.post-layout{padding-block:2.5rem var(--section-pad)}
+.post-hero-image{margin:0 0 2rem}
+.post-hero-image img{border-radius:var(--radius);width:100%;height:auto}
+.post-toc{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem;font-size:.9375rem}
+.post-toc ol{margin:0;padding-left:1.2rem}
+.chip{display:inline-block;padding:.35rem .9rem;border:1px solid var(--c-border);border-radius:99px;font-size:.8125rem;font-weight:600;color:var(--c-ink);text-decoration:none;background:var(--c-white)}
+.chip-sm{padding:.2rem .7rem;font-size:.75rem;color:var(--c-primary-dark);border-color:transparent;background:rgba(14,126,129,.08)}
 .nav-toggle{display:none;background:none;border:0;padding:.5rem;color:#fff;cursor:pointer}
 @media (max-width:900px){
 .brand{font-size:1.125rem}
