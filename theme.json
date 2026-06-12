@@ -1,0 +1,124 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"layout": {
+			"contentSize": "1200px",
+			"wideSize": "1320px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "primary", "name": "Primary Teal", "color": "#0e7e81" },
+				{ "slug": "primary-dark", "name": "Teal Dark", "color": "#046169" },
+				{ "slug": "primary-deep", "name": "Teal Deep", "color": "#032f3c" },
+				{ "slug": "primary-alt", "name": "Teal Alt", "color": "#217b7e" },
+				{ "slug": "ink", "name": "Ink", "color": "#1a1a1a" },
+				{ "slug": "body", "name": "Body Text", "color": "#65737d" },
+				{ "slug": "accent", "name": "Accent Blue", "color": "#1a5ce0" },
+				{ "slug": "surface", "name": "Surface", "color": "#f7f8f8" },
+				{ "slug": "surface-2", "name": "Surface Alt", "color": "#fafafa" },
+				{ "slug": "border", "name": "Border", "color": "#eaeaea" },
+				{ "slug": "white", "name": "White", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"customFontSize": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "heading",
+					"name": "Poppins (Headings)",
+					"fontFamily": "Poppins, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/poppins-400.woff2" ]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/poppins-600.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Inter (Body)",
+					"fontFamily": "Inter, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontWeight": "400 600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter-var.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.875rem", "fluid": false },
+				{ "slug": "medium", "name": "Medium", "size": "1rem", "fluid": false },
+				{ "slug": "large", "name": "Large", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "1.75rem", "fluid": { "min": "1.5rem", "max": "1.75rem" } },
+				{ "slug": "xx-large", "name": "Display", "size": "2.75rem", "fluid": { "min": "2rem", "max": "2.75rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vh", "vw" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "1 (8px)", "size": "0.5rem" },
+				{ "slug": "20", "name": "2 (16px)", "size": "1rem" },
+				{ "slug": "30", "name": "3 (24px)", "size": "1.5rem" },
+				{ "slug": "40", "name": "4 (32px)", "size": "2rem" },
+				{ "slug": "50", "name": "5 (48px)", "size": "3rem" },
+				{ "slug": "60", "name": "6 (64px)", "size": "4rem" },
+				{ "slug": "70", "name": "Section", "size": "clamp(3rem, 8vw, 6rem)" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#ffffff",
+			"text": "#65737d"
+		},
+		"typography": {
+			"fontFamily": "Inter, system-ui, sans-serif",
+			"fontSize": "1rem",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "#1a1a1a" },
+				"typography": {
+					"fontFamily": "Poppins, system-ui, sans-serif",
+					"fontWeight": "600",
+					"lineHeight": "1.25"
+				}
+			},
+			"link": {
+				"color": { "text": "#0e7e81" },
+				":hover": { "color": { "text": "#046169" } }
+			},
+			"button": {
+				"color": { "background": "#0e7e81", "text": "#ffffff" },
+				"typography": { "fontWeight": "600" },
+				"border": { "radius": "8px" },
+				":hover": { "color": { "background": "#046169", "text": "#ffffff" } }
+			}
+		}
+	}
+}

@@ -1,0 +1,50 @@
+name: Build theme release
+
+# Push a tag like v1.0.1 (matching the Version in style.css) and this
+# workflow zips the theme as yestheme/ and attaches it to a GitHub Release.
+# The site then sees the update via inc/updates.php.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag matches style.css version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          CSS_VERSION="$(grep -i '^Version:' style.css | head -1 | awk '{print $2}')"
+          echo "tag=$TAG_VERSION css=$CSS_VERSION"
+          if [ "$TAG_VERSION" != "$CSS_VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match style.css Version ($CSS_VERSION)"
+            exit 1
+          fi
+
+      - name: Build yestheme.zip
+        run: |
+          mkdir -p /tmp/build/yestheme
+          rsync -a ./ /tmp/build/yestheme/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.gitignore' \
+            --exclude 'CLAUDE.md' \
+            --exclude 'enhancement.md' \
+            --exclude '*.zip'
+          cd /tmp/build && zip -rq yestheme.zip yestheme
+
+      - name: Create release with asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" /tmp/build/yestheme.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "YES Theme $GITHUB_REF_NAME" \
+            --generate-notes

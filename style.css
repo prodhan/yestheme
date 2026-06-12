@@ -1,0 +1,18 @@
+/*
+Theme Name: YES Theme
+Theme URI: https://yes.ie
+Author: Ariful Islam
+Author URI: https://ariful.net
+Description: Custom performance-first classic theme for YES Financial Services (yes.ie). Vanilla PHP/CSS/JS, native Gutenberg block patterns, no page builder.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.0
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: yestheme
+Tags: one-column, custom-menu, block-patterns, accessibility-ready
+Update URI: https://github.com/YOUR-GITHUB-USERNAME/yestheme
+*/
+
+/* All styles live in assets/css/ (critical.css inlined, main.css non-blocking). */
